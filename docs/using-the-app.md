@@ -173,7 +173,7 @@ options by percentage. Confirm the vote. You can change it at any time.
   you vote again. Stake you move to another validator keeps voting with no
   new vote: it is counted once the old validator can no longer be slashed
   for it (about 21 days), and Govern shows "Voting X of Y ERTH" and "Moved
-  stake counts from <date>" meanwhile.
+  stake counts from &lt;date&gt;" meanwhile.
 
 Rewards follow the current vote and accrue continuously. A change of vote does
 not reset the rewards that you have already earned.

@@ -5,23 +5,22 @@ title: Join the network
 
 # Running an Earth node
 
-This page contains the full procedure to sync a node on `earth-1`.
+This page contains the full procedure to sync a node on `earth-2`.
 
 If you cannot sync a node with this page alone, that is a defect in this page.
 Open an issue.
 
-> **earth-1 relaunched on 2026-10-07 at 13:00 UTC** from a new genesis, with
-> private ERTH, ANML and staking. Nothing from the earlier `earth-1` carries
-> over. It started with one validator, so a node joining syncs from that one
-> peer and adds the second.
+> **earth-2 launched on 2026-11-27 at 05:00 UTC** from a new genesis, after
+> earth-1 ended. Nothing from earth-1 carries over. It started with one
+> validator, so a node joining syncs from that one peer and adds the second.
 
 | | |
 | --- | --- |
-| Chain id | `earth-1` |
-| Launch tag | `v1.1.0` |
-| Genesis time | `2026-10-07T13:00:00Z` |
-| Genesis sha256 | `26b396b4bcb7660fd17be86e3906f232681dcb0defee611fc151130dcc797c2f` |
-| Validator peer | `6ad7347a1e15cc3a247347e152fee9fdd7ed2440@p2p.erth.network:31614` |
+| Chain id | `earth-2` |
+| Launch tag | `v1.3.1` |
+| Genesis time | `2026-11-27T05:00:00Z` |
+| Genesis sha256 | `ac972635b6f5472e3daf03509358780160e054b93e9950ad9f5fd0c6fd269348` |
+| Validator peer | `6ad7347a1e15cc3a247347e152fee9fdd7ed2440@p2p.erth.network:32413` |
 
 ## Which binary
 
@@ -30,7 +29,7 @@ below halted the chain at its height, and the next binary continued from there.
 
 | Upgrade | Height | Binary from that height |
 | --- | --- | --- |
-| launch | 1 | `v1.1.0` |
+| launch | 1 | `v1.3.1` |
 
 - **State sync** (section 4b) starts near the tip, so you need only the binary
   for the current height: the last row that has already happened.
@@ -45,7 +44,7 @@ below halted the chain at its height, and the next binary continued from there.
 Download from the [latest release](https://github.com/zenopie/earth-network-chain/releases/latest):
 
 ```bash
-VERSION=v1.1.0          # see "Which binary" above
+VERSION=v1.3.1          # see "Which binary" above
 ARCH=amd64              # or arm64
 
 curl -LO https://github.com/zenopie/earth-network-chain/releases/download/$VERSION/earthd_${VERSION}_linux_${ARCH}.tar.gz
@@ -109,14 +108,14 @@ this one by digest or the binary under its own supervisor (see
 ## 2. Initialise
 
 ```bash
-earthd init "<your-moniker>" --chain-id earth-1
+earthd init "<your-moniker>" --chain-id earth-2
 ```
 
 ---
 
 ## 3. Install and verify the genesis file
 
-This step determines whether you join `earth-1` or start a separate chain. A
+This step determines whether you join `earth-2` or start a separate chain. A
 genesis file that differs by one byte produces a different app hash. That node
 never reaches agreement with the network.
 
@@ -130,7 +129,7 @@ sha256sum ~/.earth/config/genesis.json
 The output must be:
 
 ```
-26b396b4bcb7660fd17be86e3906f232681dcb0defee611fc151130dcc797c2f  genesis.json
+ac972635b6f5472e3daf03509358780160e054b93e9950ad9f5fd0c6fd269348  genesis.json
 ```
 
 A genesis that hashes to anything else is a different chain, whatever its
@@ -152,7 +151,7 @@ earthd genesis validate-genesis
 # persistent_peers, not seeds. A seed is a crawler that hands out addresses and
 # disconnects; this is the network's one node, and you want to hold a connection
 # to it. There is no seed node yet, and seed.erth.network does not resolve.
-persistent_peers = "6ad7347a1e15cc3a247347e152fee9fdd7ed2440@p2p.erth.network:31614"
+persistent_peers = "6ad7347a1e15cc3a247347e152fee9fdd7ed2440@p2p.erth.network:32413"
 # The address that other nodes use to reach this node. Set it if the node is
 # behind NAT, in a container, or at a provider that maps ports. If it is unset,
 # CometBFT advertises the address that it observes on itself and gives that
@@ -165,7 +164,7 @@ connectivity can still sync, because it dials out. But no peer can dial it. It
 therefore adds no connectivity to the network and cannot serve state sync.
 
 **The validator's P2P address** is
-`6ad7347a1e15cc3a247347e152fee9fdd7ed2440@p2p.erth.network:31614`. The node id
+`6ad7347a1e15cc3a247347e152fee9fdd7ed2440@p2p.erth.network:32413`. The node id
 is fixed (it is what `https://rpc.erth.network/status` reports under
 `node_info.id`); the port is assigned by its hosting provider and changes if the
 validator moves to a new lease, in which case this page is updated. The genesis
@@ -405,7 +404,7 @@ Paste it unquoted. It is an object, not a string.
 
 ```bash
 earthd tx staking create-validator validator.json \
-  --chain-id earth-1 --from <your-key> --gas auto --gas-adjustment 1.5 \
+  --chain-id earth-2 --from <your-key> --gas auto --gas-adjustment 1.5 \
   --gas-prices 0.005uerth
 ```
 
@@ -466,7 +465,7 @@ The release notes of each upgrade give the name, the height, and the binary.
 
 ## Troubleshooting
 
-**`expected chain id earth-1`** — the genesis file is wrong. Repeat step 3.
+**`expected chain id earth-2`** — the genesis file is wrong. Repeat step 3.
 
 **Wrong app hash at a height** — the genesis file differs from the genesis file
 of the network, or the binary is wrong. Check both.

@@ -80,7 +80,7 @@ earthd query auth module-account gov --node https://rpc.erth.network:443
 
 ```bash
 earthd tx gov submit-proposal revoke-dsc.json \
-  --from <key> --chain-id earth-1 --gas 500000 \
+  --from <key> --chain-id earth-2 --gas 500000 \
   --gas-prices 0.005uerth --node https://rpc.erth.network:443
 ```
 
@@ -109,7 +109,7 @@ the house where one registered human is one vote. Stake alone cannot pass it.
 ```bash
 # stake house: a validator votes with its operator key; private stakers vote
 # from the app
-earthd tx gov vote <id> yes --from <key> --chain-id earth-1 \
+earthd tx gov vote <id> yes --from <key> --chain-id earth-2 \
   --gas auto --gas-adjustment 1.5 --gas-prices 0.005uerth
 
 earthd query gov proposal <id>

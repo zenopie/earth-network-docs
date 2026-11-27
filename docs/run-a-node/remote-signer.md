@@ -197,17 +197,17 @@ Chain-specific values:
 
 ```toml
 [[chain]]
-id = "earth-1"
+id = "earth-2"
 key_format = { type = "bech32", account_key_prefix = "earthpub", consensus_key_prefix = "earthvalconspub" }
 state_file = "/path/to/state/earth-consensus.json"
 
 [[providers.softsign]]
-chain_ids = ["earth-1"]
+chain_ids = ["earth-2"]
 key_type = "consensus"
 path = "/path/to/secrets/earth-consensus.key"
 
 [[validator]]
-chain_id = "earth-1"
+chain_id = "earth-2"
 addr = "tcp://127.0.0.1:26659"
 secret_key = "/path/to/secrets/kms-identity.key"
 protocol_version = "v0.38"

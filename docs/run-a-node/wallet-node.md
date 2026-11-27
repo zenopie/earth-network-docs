@@ -98,7 +98,7 @@ Before saving, the wallet checks that the node follows the live chain:
 - **Same genesis.** It reads the node's genesis from the RPC
   (`/genesis_chunked`) and compares it with the live chain's. Every node keeps
   its genesis, so a state-synced node passes. A node left over from an earlier
-  earth-1 launch, or another network using the same name, is refused.
+  launch, or another network using the same name, is refused.
 - **Same chain.** The LCD and the RPC must report the same block at a recent
   height, so they follow the same chain.
 - **Synced.** A node whose latest block is more than 10 minutes old is refused

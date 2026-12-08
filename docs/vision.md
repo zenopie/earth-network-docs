@@ -153,6 +153,34 @@ them wherever legacy rails are slow, extractive, or broken:
 
 ---
 
+## Why a Blockchain
+
+Because an economic constitution only holds if nobody owns the server.
+
+If a company, foundation, or government ran Earth on ordinary infrastructure:
+
+- **The 1:1:1:1 split would be a promise, not a rule.** Whoever controlled the
+  database could rewrite the issuance split the first time budgets got tight or
+  politics got loud. On a blockchain, the split is enforced by consensus—changing
+  it means persuading independent validators and users to run a new chain.
+- **There would still be an off-switch.** A single court order, bank freeze, or
+  board vote could halt UBI payouts, defund an inconvenient public-goods
+  provider, or freeze user balances. With no admin key and no central operator,
+  nobody can quietly bend the rules or shut the rails off.
+- **Privacy and public auditability could not coexist.** An ordinary server has
+  to see your data to check it; privacy is only a policy promise. Zero-knowledge
+  proofs on a public ledger let anyone verify that every human claimed once,
+  every vote counted once, and every pool reserve balances to the last unit—without
+  anyone learning who holds or sent what.
+- **Open rails stay open.** Anyone can run a node, list a public good, deploy a
+  contract, or build a wallet without asking permission. There is no platform
+  landlord to hike fees once the network succeeds.
+
+The blockchain is not the point—it is simply the only machinery that lets an
+economic system belong to everyone and be captured by no one.
+
+---
+
 ## The Endgame
 
 A world where every person is born with an automatic economic floor (`ANML`), a

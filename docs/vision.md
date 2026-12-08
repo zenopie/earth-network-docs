@@ -5,12 +5,31 @@ title: The Vision
 
 # The Vision
 
-**Earth Network is a complete, parallel economic system: flat, private, and
-self-funding.**
+Every economy has to solve four things at once: how capital compounds and funds
+infrastructure, how people transact every day, how shared public goods get built
+and kept honest, and how every person keeps a footing as technology multiplies
+output beyond human labor.
 
-It brings everyday money, universal basic income, public-goods funding, capital
-infrastructure, and open markets into one balanced constitution designed to run
-permanently without a central operator.
+Today, all four sit inside territorial systems designed for a slower,
+pre-digital world—one where geography defined markets, labor drove most output,
+and a single central authority had to hold the ledger because nothing else
+could. When all four functions pass through one discretionary center, the same
+structural tensions appear—not out of malice, simply out of geometry:
+
+- Money managed for short-term fiscal needs steadily erodes long-term savings.
+- Public goods funded through a single monopoly lose the feedback loop that
+  keeps private markets responsive.
+- Markets built around proprietary choke points concentrate leverage in whoever
+  owns the rail.
+- Productivity driven by software and automation compounds inside capital, while
+  people hold no native claim on the economy they inhabit.
+
+These are not failures of leadership or intent. They are questions of
+architecture.
+
+**Earth Network is a complete, parallel economic system—flat, private, and
+self-funding—designed from first principles to resolve them in one balanced
+constitution.**
 
 ---
 

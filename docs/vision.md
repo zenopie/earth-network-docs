@@ -72,7 +72,8 @@ and protocol-level commerce fees.
 
 Nothing routes around the constitution into a hidden treasury. Every ERTH
 burned makes the remaining supply scarcer, lifting the real purchasing power of
-all four pillars in exact **25 / 25 / 25 / 25** proportion.
+all four pillars in exact **25 / 25 / 25 / 25** proportion. Burning ERTH is the
+one action that quietly unifies the entire protocol.
 
 ### ANML — Everyday Human Money
 Every verified human can claim **1 ANML per day**, privately. A quarter of all

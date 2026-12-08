@@ -17,9 +17,12 @@ tiered gatekeepers, the same failures repeat:
 - **Non-flat mechanisms ratchet toward corruption.** Every layer of discretion
   creates a prize worth capturing. Once gatekeepers sit over money, access, or
   budgets, the highest return shifts from creating value to influencing the
-  choke point. Whoever captures leverage uses it to bend the rules further in
-  their favor, and bent rules buy more leverage—a one-way ratchet driven by
-  human ambition and self-interest.
+  choke point. Worse, discretionary gates quietly favor dependence over
+  independence: someone who succeeds purely on merit owes the gatekeeper
+  nothing, whereas someone admitted by favor or exception stays tied to the
+  gatekeeper's continued discretion. Whoever gains leverage uses it to tilt the
+  rules further, and tilted rules select for loyalty over competence—a one-way
+  ratchet driven by human ambition and self-interest.
 - **Money managed for short-term fiscal needs erodes long-term savings.**
 - **Public goods funded through a monopoly lose the feedback loop that keeps
   providers honest.**

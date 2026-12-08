@@ -1,9 +1,9 @@
 ---
 sidebar_position: 3
-title: Emission
+title: Inflation
 ---
 
-# Emission
+# Inflation
 
 Earth issues up to **4 ERTH a second, forever**: `126,144,000 ERTH` a year. The
 rate is fixed in the software. It does not halve, and no vote can change it.

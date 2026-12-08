@@ -6,7 +6,7 @@ title: Deflation
 # Deflation
 
 Earth issues ERTH at a fixed ceiling of **4 ERTH a second, forever** (see
-[Emission](./emission.md)). On the other side of the ledger, the protocol
+[Inflation](./inflation.md)). On the other side of the ledger, the protocol
 destroys supply continuously—through a five-year scheduled contraction of
 protocol-owned liquidity and through activity-driven burns that scale with real
 usage.

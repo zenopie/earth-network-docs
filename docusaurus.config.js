@@ -83,7 +83,7 @@ const config = {
               { label: "Introduction", to: "/" },
               { label: "The Vision", to: "/vision" },
               { label: "Registering", to: "/registering" },
-              { label: "Emission", to: "/emission" },
+              { label: "Inflation", to: "/inflation" },
               { label: "Deflation", to: "/deflation" },
               { label: "Running a node", to: "/run-a-node/overview" },
             ],

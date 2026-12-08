@@ -45,8 +45,9 @@ There is no allowlist. Acquire ERTH, self-delegate, and submit
 
 Validators bond their own stake publicly. Nobody else delegates to a validator
 directly, and no account can delegate to yours: users stake privately through
-the private staking module, `x/shieldedstaking`, which delegates on their
-behalf once a day. See
+the private staking module, `x/shieldedstaking`, which bonds new delegations in
+the block they land in and batches undelegations and reward restaking once a
+day. See
 [Join the network](./join.md#how-to-become-a-validator).
 
 Genesis funds one ordinary account: the first validator's operator, with

@@ -331,7 +331,7 @@ in any 30 days.
 
 The app sends a transaction only when you confirm it. It never claims, refreshes,
 renews or votes in the background, and never spends a fee you did not approve.
-The daily ANML claim, the Caretaker refresh, the Groundworks renewal and the
+The daily ANML claim, the Caretaker refresh, the stake vintage check-in and the
 handle renewal are reminders. The one thing that happens on its own is the chain paying out a
 finished unbonding, and that costs you nothing.
 

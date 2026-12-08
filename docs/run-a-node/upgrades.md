@@ -43,20 +43,25 @@ The proposal then reports `PROPOSAL_STATUS_FAILED`. The proposal passed the vote
 and failed to apply. Both statements are correct, which makes the status
 difficult to interpret.
 
-The voting period is **7 days**. At 5-second blocks, this is approximately
-**120,000 blocks**. A proposal must therefore target a height at least that
-distance ahead, with margin for variation in block time.
+The voting period is **7 days** on the normal track (~**120,000 blocks** at
+5-second blocks, `1 ERTH` deposit, two-thirds yes in both houses) or **1 day**
+on the **expedited** track (~**17,280 blocks**, `5 ERTH` deposit, three-quarters
+yes in both houses). A proposal must target a height past the end of its voting
+period, with margin for variation in block time (and if an expedited proposal
+might fall short and convert to the 7-day track, leave room for the full 7 days
+or it will fail to apply when that round closes):
 
 ```
 current height + (voting period ÷ block time) + margin
 ```
 
-An error here costs another 7 days before you can propose again.
+An error here wastes the full voting period before you can propose again.
 
 The vote is bicameral. An upgrade passes only if the stake house **and** the
 assembly approve it, and the assembly has no quorum: two thirds of the human
-votes cast, so a proposal no registered human votes on fails. Announce the vote.
-See [Governance](../governance.md).
+votes cast (or three quarters on the expedited track), so a proposal no
+registered human votes on fails. Announce the vote. See
+[Governance](../governance.md).
 
 This is a recorded failure, not a theoretical one. The first run of the
 rehearsal script failed in this way. The plan was 25 blocks ahead and the voting
@@ -130,8 +135,8 @@ cannot parse. Use this structure:
 ```json
 {
   "binaries": {
-    "linux/amd64": "https://github.com/zenopie/earth-network-chain/releases/download/v0.5.0/earthd_v0.5.0_linux_amd64.tar.gz?checksum=sha256:PUT_THE_REAL_HASH_HERE",
-    "linux/arm64": "https://github.com/zenopie/earth-network-chain/releases/download/v0.5.0/earthd_v0.5.0_linux_arm64.tar.gz?checksum=sha256:PUT_THE_REAL_HASH_HERE"
+    "linux/amd64": "https://github.com/zenopie/earth-network-chain/releases/download/v1.7.0/earthd_v1.7.0_linux_amd64.tar.gz?checksum=sha256:PUT_THE_REAL_HASH_HERE",
+    "linux/arm64": "https://github.com/zenopie/earth-network-chain/releases/download/v1.7.0/earthd_v1.7.0_linux_arm64.tar.gz?checksum=sha256:PUT_THE_REAL_HASH_HERE"
   }
 }
 ```
@@ -187,7 +192,7 @@ upgrade height.
 **Before the height**, download and verify the release. Do not install it yet:
 
 ```bash
-VERSION=v0.5.0
+VERSION=v1.7.0
 ARCH=amd64
 
 curl -LO https://github.com/zenopie/earth-network-chain/releases/download/$VERSION/earthd_${VERSION}_linux_${ARCH}.tar.gz
@@ -241,8 +246,8 @@ go install cosmossdk.io/tools/cosmovisor/cmd/cosmovisor@v1.7.1
 export DAEMON_NAME=earthd
 export DAEMON_HOME=$HOME/.earth        # the node home, not a temporary directory
 
-mkdir -p $DAEMON_HOME/cosmovisor/genesis/bin
-cp $(which earthd) $DAEMON_HOME/cosmovisor/genesis/bin/
+mkdir -p $DAEMON_HOME/cosmovisor/genesis
+tar -C $DAEMON_HOME/cosmovisor/genesis -xzf earthd_${VERSION}_linux_${ARCH}.tar.gz
 ```
 
 Then run the node through cosmovisor. `cosmovisor run` accepts the same
@@ -284,8 +289,8 @@ download at the upgrade height. Extract the release under the upgrade name
 plan exactly:
 
 ```bash
-VERSION=v0.5.0
-UPGRADE_NAME=v0.5.0                     # the plan `name`, which can differ from $VERSION
+VERSION=v1.7.0
+UPGRADE_NAME=v1.7.0                     # the plan `name`, which can differ from $VERSION
 
 mkdir -p $DAEMON_HOME/cosmovisor/upgrades/$UPGRADE_NAME
 tar -C $DAEMON_HOME/cosmovisor/upgrades/$UPGRADE_NAME \

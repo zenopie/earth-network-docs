@@ -25,12 +25,15 @@ Open an issue.
 ## Which binary
 
 A node runs the binary for the part of the chain it is processing. Each upgrade
-below halted the chain at its height, and the next binary continued from there.
+below halts the chain at its height, and the next binary continues from there.
 
 | Upgrade | Height | Binary from that height |
 | --- | --- | --- |
 | launch | 1 | `v1.3.1` |
 | `v1.4.0` | 45000 | `v1.4.0` |
+| `v1.5.0` | 125000 | `v1.5.0` |
+| `v1.6.0` | 168000 | `v1.6.0` |
+| `v1.7.0` | 211000 | `v1.7.0` |
 
 - **State sync** (section 4b) starts near the tip, so you need only the binary
   for the current height: the last row that has already happened.
@@ -45,7 +48,7 @@ below halted the chain at its height, and the next binary continued from there.
 Download from the [latest release](https://github.com/zenopie/earth-network-chain/releases/latest):
 
 ```bash
-VERSION=v1.4.0          # see "Which binary" above (use v1.3.1 if replaying from height 1)
+VERSION=v1.6.0          # see "Which binary" above (use v1.7.0 from height 211000, or v1.3.1 if replaying from height 1)
 ARCH=amd64              # or arm64
 
 curl -LO https://github.com/zenopie/earth-network-chain/releases/download/$VERSION/earthd_${VERSION}_linux_${ARCH}.tar.gz

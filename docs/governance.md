@@ -211,8 +211,9 @@ revocation. Everyone else votes as normal.
   chain must be able to tell which country every certificate behind that key
   names. If it cannot, the proposal cannot be voted on and fails, even on its
   own, because there is no group of registrations it could exclude. (A lone
-  Document Signer revocation is fine either way: it excludes that signer's
-  registrations.)
+  Document Signer revocation with an unknown country still works—it excludes
+  that signer's registrations—provided the certificate chains to a CSCA in the
+  trust store; `MsgRevokeDsc` rejects unplaced certificates.)
 - A revocation must stand alone, at the top level. A proposal that carries a
   revocation together with **any other message**, or wraps a revocation inside
   another message such as an authz `MsgExec`, cannot be voted on in the

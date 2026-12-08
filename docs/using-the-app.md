@@ -89,8 +89,10 @@ Each pool pairs one token with **ERTH**. A swap between two other tokens
 therefore uses two hops through ERTH. This keeps liquidity in one place. It does
 not divide liquidity between all possible pairs.
 
-The fee is **0.3% for each hop**. The chain charges it in ERTH. Half of the fee
-stays in the pool for the liquidity providers. It destroys the other half.
+The fee is reflexive, charged in ERTH on each hop: it starts at **0.30%** per
+hop and steps down once a day toward **0.02%** as chain-wide volume grows. Half
+of the fee stays in the pool for the liquidity providers, and the chain burns
+the other half. See [Emission](./emission.md#continuous-activity-burns).
 
 Swaps from your shielded balance are private: the pool and the amounts are
 visible, you are not. The transaction fee comes from your shielded ERTH, so
@@ -112,9 +114,9 @@ more to send. The only cost of a withdrawal is the delay.
 ## Stake
 
 Delegate shielded ERTH to a validator. You receive that validator's delegation
-token, **derth**, as one private note per validator: staking more with the same
-validator adds to the note you have. Rewards are restaked for everyone once a
-day, so each derth is worth more ERTH over time. The app shows the ERTH your
+token, **derth**, as one private note per validator and monthly vintage: staking
+more with the same validator in the same month adds to that note. Rewards are
+restaked for everyone once a day, so each derth is worth more ERTH over time. The app shows the ERTH your
 derth is worth. Stake notes are owner-locked: they cannot be sent or given to
 anyone else. To hand stake over, unstake it and send the ERTH. Staked ERTH
 also lets you vote in governance and in the Groundworks fund.

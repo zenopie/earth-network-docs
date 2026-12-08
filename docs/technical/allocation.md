@@ -37,23 +37,26 @@ from.
   `x/shieldedstaking` as the stream's weight source.
   - **Stake note votes**: a stake note votes in place. Each note has a
     Groundworks tag `H(TAG_GW, nk, rho)`; a stake msg carrying
-    `groundworks_split` stores a `GroundworksVote` (validator, derth = the
-    output's unexposed amount, split, lease) under its output's tag, and
+    `groundworks_split` stores a `GroundworksVote` (validator, vintage,
+    derth = the output's unexposed amount, split) under its output's tag, and
     every stake proof publishes its inputs' tags, cancelling the votes
     stored under them. Derth a move brought in (still exposed to the old
     validator's slashes) votes pending: stored on the vote with the move's
     key and time, not counted, and added to its derth by the chain in
     BeginBlock once the move's window closes, at what the slash debt tree
     says it is worth (at most 200 a block; event action `matured`). A vote
-    weighs at least `min_position` ((derth + pending) x epoch rate). All of one validator's votes form ONE weighted voter, keyed
-    `"gwpos/" || validator address bytes`, with an absolute weight per
-    option: the validator's epoch rate times the sum of `derth x percent`
-    over its live votes. Each cast and cancel adjusts those totals exactly,
-    so the work per epoch grows with validators, not with votes. Vote weight
-    does not depend on the validator's status: it keeps counting while the
-    validator is jailed or unbonded, until its lease ends (below). This is
-    intentional; see the operator rule below. (Until v1.2.1 this source was
-    Groundworks positions: derth locked out of a note under an owner tag.)
+    weighs at least `min_position` (`(derth + pending) × vintageFactor × epoch rate`,
+    where `vintageFactor = bookScale / vintageScale` is the vintage's
+    power-of-10 scale since v1.6.0). All of one validator's votes form ONE
+    weighted voter, keyed `"gwpos/" || validator address bytes`, with an
+    absolute weight per option: the validator's epoch rate times the sum over
+    its live vintages of `vintageFactor × (derth × percent)`. Each cast and
+    cancel adjusts those totals exactly, so the work per epoch grows with
+    validators, not with votes. Vote weight does not depend on the validator's
+    status: it keeps counting while the validator is jailed or unbonded, until
+    its monthly vintage retires (below). This is intentional; see the operator
+    rule below. (Until v1.2.1 this source was Groundworks positions: derth
+    locked out of a note under an owner tag.)
   - **Operators**: a validator's operator account votes with
     `MsgSetAllocations`, weighted by its self-bond. The weight counts only
     while the validator is **Bonded**. When it leaves the active set (or is

@@ -31,8 +31,9 @@ an incident extends the one-day path to several days.
 
 The revocation applies to the **signing key** of the DSC, not to the
 certificate. Revocation of the key covers each certificate that carries it. You
-submit a *certificate*, and the chain derives the key from it. The authority
-therefore never encodes a canonical public key manually.
+submit a *certificate* that chains to a CSCA in the trust store (since `v1.5.0`,
+`MsgRevokeDsc` rejects unplaced certificates), and the chain derives the key
+from it. The authority therefore never encodes a canonical public key manually.
 
 ```bash
 # Confirm that the file parses and is the expected certificate
@@ -180,9 +181,11 @@ no urgency. Use the normal 7-day track.
 
 CSCAs come from the ICAO master list (`csca/masterlist/allowlist.ml` in the
 chain repo). A CSCA that ICAO does not distribute goes in `csca/additional/` as
-a `.cer` file. Update the trust store there instead of only on chain, so that
-the repository and the chain agree. `make genesis` (`scripts/build-genesis.sh`)
-runs `tools/pki-genesis` over both and rebuilds the genesis `pki.cscas`.
+a `.cer` file. Update the trust store there as well as on chain, so that the
+repository and the chain agree. On a fresh chain (before launch), `make genesis`
+(`scripts/build-genesis.sh`) runs `tools/pki-genesis` over both to build the
+genesis `pki.cscas`; on a live chain like `earth-2`, `networks/genesis.json` is
+frozen at launch and must not be overwritten.
 
 For a chain that already runs, add the certificate with `MsgAddCsca`. Use the
 same proposal structure as above, with `"expedited": false` and a 1 ERTH

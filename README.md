@@ -18,9 +18,9 @@ than a missing page, so a broken link fails the build rather than shipping.
 
 ## Publishing
 
-Pushing to `main` builds and deploys to GitHub Pages. The custom domain comes
-from `static/CNAME`; the Docusaurus config reads that file and switches `url`
-and `baseUrl` on its presence, so the two cannot disagree.
+Pushing to `main` builds and deploys to Cloudflare Pages at
+**https://docs.erth.network** (via `.github/workflows/docs.yml`). `url` and
+`baseUrl` are configured directly in `docusaurus.config.js`.
 
 The chain itself lives at
 [zenopie/earth-network-chain](https://github.com/zenopie/earth-network-chain) —

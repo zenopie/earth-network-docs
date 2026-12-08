@@ -8,7 +8,7 @@
 //
 // Served from its own subdomain rather than erth.network/docs. That is the Cosmos
 // convention (docs.cosmos.network, docs.osmosis.zone, docs.celestia.org) and it is
-// also the only one that deploys without a proxy: GitHub Pages takes a custom
+// also the cleanest way to deploy without a proxy: Cloudflare Pages takes a custom
 // domain natively, whereas a path would need a rule in front of the app — and the
 // app is a single-page router that would otherwise swallow /docs itself.
 

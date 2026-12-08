@@ -81,8 +81,10 @@ const config = {
             title: "Docs",
             items: [
               { label: "Introduction", to: "/" },
+              { label: "The Vision", to: "/vision" },
               { label: "Registering", to: "/registering" },
               { label: "Emission", to: "/emission" },
+              { label: "Deflation", to: "/deflation" },
               { label: "Running a node", to: "/run-a-node/overview" },
             ],
           },

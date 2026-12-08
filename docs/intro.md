@@ -79,7 +79,10 @@ registering, staking, providing liquidity, or earning votes in a fund. See
 - **[Registering](./registering.md)**: how to prove you are human.
 - **[Privacy](./privacy.md)**: what is private, what is public, and what can
   still leak.
-- **[Emission](./emission.md)**: where ERTH comes from and where it goes.
+- **[Emission](./emission.md)**: where ERTH comes from and how the four pillars
+  pay out.
+- **[Deflation](./deflation.md)**: every burn mechanism and how usage offsets
+  issuance.
 - **[Using the app](./using-the-app.md)**: payments, handles, swaps, staking,
   and votes.
 - **[Governance](./governance.md)**: how rules change.

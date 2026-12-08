@@ -74,65 +74,24 @@ Nothing routes around the constitution into a hidden treasury. Every ERTH
 burned makes the remaining supply scarcer, lifting the real purchasing power of
 all four pillars in exact **25 / 25 / 25 / 25** proportion.
 
-### ANML — A Better Stablecoin Than Anything That Has Ever Existed
+### ANML — Everyday Human Money
 Every verified human can claim **1 ANML per day**, privately. A quarter of all
 ERTH issuance (`1 ERTH/sec`, `86,400 ERTH/day`) permanently buys ANML from the
-market and burns it.
+market and burns it. ANML exists only as shielded notes—it cannot sit on
+centralized exchanges or be rehypothecated—and the buyback uses a one-sided
+TWAP gate that refuses to chase pumps while always buying dips.
 
-Every previous form of "stable" money has had a fatal flaw:
-- **Fiat currencies & fiat stablecoins (USD, USDC, USDT)** are pegged to a
-  melting ice cube—debased every year by central bank deficits, and freezeable
-  by issuers or banks at a moment's notice.
-- **Gold and Bitcoin** resist debasement, but fixed or mining-bound supply
-  causes violent adoption-driven booms and busts—great stores of value, poor
-  units of everyday pricing.
-- **Algorithmic stablecoins** defend a hard peg using confidence and collateral
-  liquidations; the moment confidence cracks, they death-spiral to zero.
+Early on, ANML moves with adoption like any young market. Look closely at the
+equilibrium, though, and something interesting appears at scale: when more
+people join and the economy grows, ERTH absorbs the capital appreciation while
+daily ANML minting expands alongside the population. If demand spikes, the fixed
+ERTH buyback burns fewer ANML and supply loosens; if people sell, it burns more
+and supply tightens—with no peg to break, no oracle, and no issuer holding a
+vault. At maturity, a currency anchored to a human-day of real output could end
+up behaving like a very different kind of stable money.
 
-#### Why ANML is actually stable
-
-Think of it in one sentence: **every day, each person receives 1 ANML, and a
-fixed quarter of the network's daily ERTH issuance buys ANML back and destroys
-it.** So in equilibrium, `1 ANML` is simply worth:
-
-```text
-Value of 1 ANML = (Daily real value of 86,400 ERTH) ÷ (Number of active humans)
-```
-
-Now test what happens under every kind of economic shock:
-
-- **10× more people join the network:** The economy gets 10× larger, so ERTH
-  (and the `86,400 ERTH/day` buyback) gets 10× more valuable. At the exact same
-  time, 10× more humans claim `1 ANML/day`. **10× the buying power divided by
-  10× the supply equals the same price per ANML.** ERTH absorbs the capital
-  growth; ANML stays flat. (Unlike Bitcoin, where 10× adoption sends the price
-  vertical.)
-- **People leave the network:** If active users fall by half and the economy
-  shrinks by half, both the real buyback flow *and* daily ANML minting drop by
-  half—again leaving the price per ANML steady.
-- **Speculators try to pump ANML into a bubble:** Three brakes hit at once.
-  First, at a higher price, the fixed `86,400 ERTH/day` buyback burns *fewer*
-  ANML while millions of humans still mint `1 ANML/day` at zero cost—automatically
-  **expanding supply** into the rally. Second, every human can sell their free
-  daily ANML into the spike. Third, the buyback has a one-sided TWAP gate that
-  **refuses to buy** whenever spot jumps above its moving average.
-- **Everyone panics and dumps ANML:** Unlike algorithmic stablecoins, there is
-  no peg to break and no solvency cliff. The `86,400 ERTH/day` buyer never
-  panics and never runs out of ERTH. At a lower price, that same ERTH buys and
-  permanently **burns far more ANML** than humans mint—rapidly contracting
-  supply until the price snaps back up.
-- **Long-term inflation vs. fiat:** Because ERTH's issuance is fixed forever
-  while fee burns grow with real commerce, ERTH approaches burn-equals-mint
-  equilibrium at scale. Once there, `1 ANML` is anchored to **a steady slice of
-  real per-capita economic output**—meaning it preserves purchasing power
-  instead of losing 3–10% a year like USD.
-- **No Wall Street casino noise:** ANML exists **only as shielded notes**. It
-  cannot sit on centralized exchanges, cannot be rehypothecated by banks, and
-  cannot be whipped around by 50× leveraged perpetual futures. No issuer holds a
-  vault and nobody can freeze your balance.
-
-**ERTH is how you invest in the economy. ANML is what you wake up with and spend
-at the corner shop.**
+**ERTH is how you invest in the economy. ANML is what you wake up with and
+spend.**
 
 ---
 

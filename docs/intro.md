@@ -6,79 +6,81 @@ title: Introduction
 
 # Earth Network
 
-On most blockchains, whoever holds the most tokens decides everything. Earth
-splits the power in two. Half of everything the chain issues is steered by
-people, one vote each, and half by capital, in proportion to stake. Every change
-to the rules needs both to agree.
+Earth Network is a flat, private, self-funding economic network that balances
+power evenly between **capital** and **people**. Half of everything the chain
+issues is steered by people, one anonymous vote each, and half by capital, in
+proportion to bonded stake. Every rule change requires both to agree.
 
-Being a person here is proved with your passport. Your phone reads its chip and
-builds a zero-knowledge proof that a government signed it, and the chain checks
-the proof. Your name, date of birth and passport number never leave the phone.
-One passport is one registration, and the registration is tied to no wallet.
+For the full picture of why Earth is built this way and the parallel economy it
+is designed to support, read **[The Vision](./vision.md)**.
 
-What you own and what you do as a person is private: shielded balances,
-transfers, swaps, liquidity and staking from your shielded balance, ANML claims
-and assembly votes. What you do to the
-shared economy is public: where a fund's money goes, who validates, and what
-sits in the pools. People pay each other by **handle**, a short name like
-`@alice`, without anyone learning who paid whom. See [Privacy](./privacy.md).
+## How it works
 
-## Four pillars, fixed for good
+### Four fixed pillars
 
-Earth issues 4 ERTH a second, for ever, in four equal parts of 1 ERTH a second.
-Two are decided by capital and two by people. In each pair, one pays individuals
-directly by rule, and the other is a shared fund that voters point somewhere.
+Earth issues **4 ERTH a second, forever**, split into four equal streams of
+`1 ERTH/sec`. Two belong to capital and two to people; in each pair, one pays
+individuals by rule and the other funds a collective budget directed by
+continuous vote.
 
-| | Paid to individuals, by rule | A shared fund, pointed by vote |
+| | Paid to individuals, by rule | Shared fund, directed by vote |
 | --- | --- | --- |
-| **Capital decides** | **Staking rewards**, paid in proportion to bonded ERTH | **Groundworks fund**, steered by staked ERTH and validators' self-bonds |
-| **People decide** | **ANML buyback**: the chain buys and burns the ANML that registered humans claim | **Caretaker fund**: private providers compete to build public goods, and each human's anonymous vote moves the money |
+| **Capital** | **Staking rewards**, paid in proportion to bonded ERTH | **Groundworks fund**, steered by staked ERTH and validators' self-bonds |
+| **People** | **ANML buyback**: `1 ERTH/sec` buys and burns the ANML humans claim | **Caretaker fund**: private providers compete to build public goods, funded by each human's anonymous vote |
 
-The split is written into the software as a constant. No proposal can move money
-from one pillar to another, because any split a vote could change would be won
-by whichever side was strongest that year. Changing it means shipping a new
-chain.
+The split is a compile-time constant—no governance vote can move issuance from
+one pillar to another—and the two kinds of weight cannot be converted into each
+other.
 
-The two kinds of weight cannot be converted into each other. Buying ERTH gets you
-no vote in the Caretaker fund, and a passport gets you no weight in the
-Groundworks fund. To steer all of the chain's spending you would have to capture
-both.
+### Two tokens
 
-## Two tokens
+- **ERTH** is the capital and settlement asset. It secures the chain through
+  staking, pairs every pool on the built-in exchange, pays fees (with surplus
+  protocol fees burned), and is what all four pillars issue. It can be held
+  **shielded** as private notes or **transparent** in public accounts and
+  contracts.
+- **ANML** is the daily personhood dividend. Each registered human can claim
+  **1 ANML a day**, privately, when they choose to (the app reminds you and
+  never acts on its own). A quarter of all ERTH issuance buys ANML back and
+  burns it. ANML is always shielded.
 
-**ERTH** is the currency. It pays fees, secures the chain through staking, and is
-what all four pillars pay out. It can be held **shielded**, as private notes, or
-**transparent**, in an ordinary public account.
+### Private personhood and shielded accounts
 
-**ANML** is the personhood dividend. Each registered human can claim **1 ANML a
-day**, when they choose to: the app reminds you and never acts on its own. A
-quarter of all issuance buys ANML back and burns it, so the chain is a
-permanent buyer of what humans claim. ANML is always shielded.
+Personhood is proved with your passport. Your phone reads its chip and builds a
+zero-knowledge proof that a government signed it, and the chain checks the
+proof. Your name, date of birth, and passport number never leave the phone. One
+passport is one registration, tied to no wallet.
 
-## Two houses
+Personal activity is private by default: balances, `@handle` payments, swaps,
+liquidity, staking, ANML claims, and Assembly votes. Shared economic state is
+public: fund payouts, validator stake, pool reserves, and governance tallies.
+See [Privacy](./privacy.md).
 
-Every governance proposal needs a **stake house**, where votes are weighted by
-bonded ERTH, and an **assembly**, where each registered human has one private
-vote and two thirds of the votes cast must agree. A proposal that no human
-votes on fails. The assembly alone can remove an option from the Groundworks
-fund. See [Governance](./governance.md).
+### Two houses
 
-## No insider allocation
+Every governance proposal must pass both the **stake house** (weighted by bonded
+ERTH) and the **Assembly** (one private vote per registered human, two thirds
+of votes cast to pass; a proposal with no human votes fails). The Assembly alone
+can remove an option from the Groundworks fund. See
+[Governance](./governance.md).
 
-There are no founder tokens, no team unlock and no investor tranche. The genesis
-supply went to liquidity and to the reward for registering. After genesis, ERTH
-is earned: by registering, staking, providing liquidity, or being voted a share of
-a fund. See [Emission](./emission.md) for the exact split, including the one
-small account that genesis funds: the first validator's operator, with 1,000
-ERTH.
+### No insider allocation
+
+There are no founder tokens, no team unlock, and no investor tranche. Genesis
+supply went to initial liquidity and the registration reward pool, plus `1,000`
+ERTH to the first validator's operator account. After genesis, ERTH is earned by
+registering, staking, providing liquidity, or earning votes in a fund. See
+[Emission](./emission.md).
 
 ## Where to start
 
+- **[The Vision](./vision.md)**: the big picture—why Earth is flat, how the
+  pieces interlock, and where the system leads.
 - **[Registering](./registering.md)**: how to prove you are human.
 - **[Privacy](./privacy.md)**: what is private, what is public, and what can
   still leak.
 - **[Emission](./emission.md)**: where ERTH comes from and where it goes.
-- **[Using the app](./using-the-app.md)**: payments, handles, swaps, staking
+- **[Using the app](./using-the-app.md)**: payments, handles, swaps, staking,
   and votes.
 - **[Governance](./governance.md)**: how rules change.
 - **[Running a node](./run-a-node/overview.md)**: joining the network.

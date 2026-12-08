@@ -1,2 +1,5 @@
-/emission /inflation 301
-/emission/* /inflation 301
+/inflation /emission 301
+/inflation/* /emission 301
+/deflation /emission#deflation-burn-sources 301
+/deflation/* /emission#deflation-burn-sources 301
+/emissions /emission 301

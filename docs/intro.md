@@ -70,7 +70,7 @@ There are no founder tokens, no team unlock, and no investor tranche. Genesis
 supply went to initial liquidity and the registration reward pool, plus `1,000`
 ERTH to the first validator's operator account. After genesis, ERTH is earned by
 registering, staking, providing liquidity, or earning votes in a fund. See
-[Inflation](./inflation.md).
+[Emission](./emission.md).
 
 ## Where to start
 
@@ -79,10 +79,8 @@ registering, staking, providing liquidity, or earning votes in a fund. See
 - **[Registering](./registering.md)**: how to prove you are human.
 - **[Privacy](./privacy.md)**: what is private, what is public, and what can
   still leak.
-- **[Inflation](./inflation.md)**: where ERTH comes from and how the four
-  pillars pay out.
-- **[Deflation](./deflation.md)**: every burn mechanism and how usage offsets
-  issuance.
+- **[Emission](./emission.md)**: inflation, deflation, burn sources, and supply
+  over time.
 - **[Using the app](./using-the-app.md)**: payments, handles, swaps, staking,
   and votes.
 - **[Governance](./governance.md)**: how rules change.

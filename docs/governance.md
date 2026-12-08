@@ -134,6 +134,48 @@ about six days remain, not seven more. The deposit stays with it.
 Submit the proposal with the full deposit. A proposal with a partial deposit
 stays in the deposit period and the voting period does not start.
 
+## Steering the two funds
+
+Alongside parameter and upgrade proposals, governance also steers two
+continuous allocation streams of `1 ERTH/sec` each: the **Caretaker fund**
+(one vote per human) and the **Groundworks fund** (weighted by voting stake and
+operators' self-bonds). Voters split their weight across options by percentage
+and can change their split at any time; payouts follow current splits every
+block.
+
+Allocating a fund is a public act: every split and every option's earnings are
+visible on-chain, while who cast each split is private:
+
+- **Caretaker splits** are cast with a zero-knowledge membership proof that the
+  voter is a registered human, without revealing which one. Each split counts
+  for one year; the app reminds its owner to refresh it before it lapses.
+- **Groundworks stake votes** are cast by your **stake note** (`derth`) in
+  place—your stake keeps earning and remains free to move, and every stake
+  transaction carries the split forward to the new note. Unvoted private stake
+  carries no Groundworks weight. A stake vote stays active even if its validator
+  is jailed or unbonded, until its monthly stake vintage retires (`00:00 UTC` on
+  the 1st of month + 13); checking in (`MsgCheckIn`) rolls stake and split into
+  the current month's vintage.
+- **Operator self-bond votes** are cast openly from a validator's operator
+  account and count only while the validator is Bonded in the active set. Each
+  operator split lasts one year (`groundworks_lease_seconds`, settable from 1
+  day to 2 years) and lapses unless renewed manually.
+
+### Adding and removing options
+
+- **Caretaker** is permissionless: anyone can list an option by burning a small
+  listing fee (`1 ERTH` default), because holdings buy no extra human votes.
+  Private providers compete continuously for anonymous human votes—if a provider
+  slips, voters can move funding away the same day, with no tenders, no
+  multi-year contracts, and no lobbying. The first Caretaker option is the
+  **registration reward**, which pays each new registrant and their referrer.
+- **Groundworks** is governance-gated: only a passed bicameral proposal can add
+  an option (otherwise stakers would list their own addresses and turn the fund
+  into a second staking yield). Registered humans can vote to **remove** a
+  Groundworks option on their own in the Assembly, with no stake vote. Built-in
+  Groundworks options include volume-weighted **LP rewards** and an **emergency
+  fund** that feeds the community pool.
+
 ## Revoking a compromised certificate
 
 Governments sign passports with **Document Signer** certificates. If one is

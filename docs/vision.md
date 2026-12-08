@@ -10,26 +10,29 @@ infrastructure, how people transact every day, how shared public goods get built
 and kept honest, and how every person keeps a footing as technology multiplies
 output beyond human labor.
 
-Today, all four sit inside territorial systems designed for a slower,
-pre-digital world—one where geography defined markets, labor drove most output,
-and a single central authority had to hold the ledger because nothing else
-could. When all four functions pass through one discretionary center, the same
-structural tensions appear—not out of malice, simply out of geometry:
+Today, all four sit inside layered, territorial hierarchies built for a slower,
+pre-digital world. When those functions pass through discretionary centers and
+tiered gatekeepers, the same failures repeat:
 
-- Money managed for short-term fiscal needs steadily erodes long-term savings.
-- Public goods funded through a single monopoly lose the feedback loop that
-  keeps private markets responsive.
-- Markets built around proprietary choke points concentrate leverage in whoever
-  owns the rail.
-- Productivity driven by software and automation compounds inside capital, while
-  people hold no native claim on the economy they inhabit.
+- **Non-flat mechanisms ratchet toward corruption.** Every layer of discretion
+  creates a prize worth capturing. Once gatekeepers sit over money, access, or
+  budgets, the highest return shifts from creating value to influencing the
+  choke point. Whoever captures leverage uses it to bend the rules further in
+  their favor, and bent rules buy more leverage—a one-way ratchet driven by
+  human ambition and self-interest.
+- **Money managed for short-term fiscal needs erodes long-term savings.**
+- **Public goods funded through a monopoly lose the feedback loop that keeps
+  providers honest.**
+- **Markets built around proprietary choke points concentrate power in whoever
+  owns the rail.**
+- **Productivity driven by software and automation compounds inside capital,
+  while people hold no native claim on the economy they inhabit.**
 
-These are not failures of leadership or intent. They are questions of
-architecture.
+Better promises do not hold against a structure that rewards capture. The
+architecture itself has to be flat.
 
 **Earth Network is a complete, parallel economic system—flat, private, and
-self-funding—designed from first principles to resolve them in one balanced
-constitution.**
+self-funding—built to strip out those levers at the root.**
 
 ---
 

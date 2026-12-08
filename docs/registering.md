@@ -83,8 +83,9 @@ moves on to your next identity by itself. Start the registration again.
 ## What you get
 
 - **1 ANML at once, then 1 ANML a day**, claimed privately when you choose to;
-  the app reminds you. Days you do not claim do not carry over. Daily claims
-  open the day after tomorrow.
+  the app reminds you. Up to **7 consecutive unclaimed days** ending today can
+  be claimed in one transaction (`MsgClaimAnmlDays`); older unclaimed days
+  expire. Daily claims open the day after tomorrow.
 - **A vote in the Caretaker fund**, one per human whatever you hold. It counts
   for a year at a time, and you refresh it when the app reminds you.
 - **A handle**, a short name people can pay instead of your address, and your

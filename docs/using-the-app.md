@@ -135,9 +135,14 @@ validator is slashed for something it did before you moved, the moved stake
 pays its share. Until then you cannot unstake or move that part again. The rest
 of your stake is unaffected.
 
-If you hold more than one note at a validator, for example after using two
-devices or after a redelegation, merge them: it costs one fee and moves no
-value.
+- **Monthly stake vintages and check-ins.** Each stake note belongs to the UTC
+  month (**vintage**) it was last delegated, redelegated, or checked in. A
+  vintage stays live for its month plus the 12 months after it (13 months
+  total), then **retires at 00:00 UTC on the 1st of month + 13**. Retired stake
+  stops earning rewards and stops voting in Groundworks and governance, and can
+  only be withdrawn for its pro-rata share of the ERTH booked at retirement.
+  The app reminds you to **check in** (`MsgCheckIn`) before a vintage retires,
+  which rolls your derth into the current month's vintage with no unbonding gap.
 
 Select a validator by commission, by uptime, and by whether the validator
 operates its own infrastructure. Do not select a validator because it is the
@@ -147,10 +152,12 @@ derth stops earning, and a slash lowers what it is worth.
 
 ## Claim ANML
 
-Each registered human can claim one ANML a day into their shielded balance.
-The app reminds you when today's claim is open. Unclaimed days do not
-accumulate. Daily claims open the day after tomorrow when you register; the
-registration itself pays your first ANML.
+Each registered human earns one ANML per UTC day into their shielded balance.
+Since v1.4.0, you do not have to claim every single day: you can claim **up to
+7 consecutive unclaimed days** ending today in a single private transaction
+(`MsgClaimAnmlDays`). Days older than a week expire and cannot be claimed. The
+app reminds you when ANML is ready to claim. Daily claims open the day after
+tomorrow when you register; the registration itself pays your first ANML.
 
 ## Vote a fund
 
@@ -166,12 +173,12 @@ options by percentage. Confirm the vote. You can change it at any time.
   locked: your stake keeps earning and moves freely. Each vote is public (its
   validator, size and split); only your phone can tie it to you, but while you
   vote your stake transactions at a validator are linked to one another. A
-  vote lasts one year from when it was cast or last carried forward; the app
-  reminds you before it expires, and voting again renews it. **Stop voting**
-  removes your votes. An expired vote stops counting until you vote again. If
-  governance resets the Groundworks votes, your split counts for nothing until
-  you vote again. Stake you move to another validator keeps voting with no
-  new vote: it is counted once the old validator can no longer be slashed
+  stake vote counts for the life of its note's monthly vintage (up to 13
+  months) and ends when that vintage retires; checking in before retirement
+  carries your split into the new vintage. **Stop voting** removes your votes.
+  If governance resets the Groundworks votes, your split counts for nothing
+  until you vote again. Stake you move to another validator keeps voting with
+  no new vote: it is counted once the old validator can no longer be slashed
   for it (about 21 days), and Govern shows "Voting X of Y ERTH" and "Moved
   stake counts from &lt;date&gt;" meanwhile.
 

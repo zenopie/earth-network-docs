@@ -30,6 +30,7 @@ below halted the chain at its height, and the next binary continued from there.
 | Upgrade | Height | Binary from that height |
 | --- | --- | --- |
 | launch | 1 | `v1.3.1` |
+| `v1.4.0` | 45000 | `v1.4.0` |
 
 - **State sync** (section 4b) starts near the tip, so you need only the binary
   for the current height: the last row that has already happened.
@@ -44,7 +45,7 @@ below halted the chain at its height, and the next binary continued from there.
 Download from the [latest release](https://github.com/zenopie/earth-network-chain/releases/latest):
 
 ```bash
-VERSION=v1.3.1          # see "Which binary" above
+VERSION=v1.4.0          # see "Which binary" above (use v1.3.1 if replaying from height 1)
 ARCH=amd64              # or arm64
 
 curl -LO https://github.com/zenopie/earth-network-chain/releases/download/$VERSION/earthd_${VERSION}_linux_${ARCH}.tar.gz
@@ -404,7 +405,7 @@ Paste it unquoted. It is an object, not a string.
 
 ```bash
 earthd tx staking create-validator validator.json \
-  --chain-id earth-2 --from <your-key> --gas auto --gas-adjustment 1.5 \
+  --chain-id earth-2 --from <your-key> --gas 300000 \
   --gas-prices 0.005uerth
 ```
 

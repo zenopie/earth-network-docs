@@ -148,8 +148,12 @@ download.
 
 ```bash
 earthd tx gov submit-proposal plan.json --from <key> \
-  --chain-id earth-2 --gas auto --gas-adjustment 1.5 --gas-prices 0.005uerth
+  --chain-id earth-2 --gas 500000 --gas-prices 0.005uerth
 ```
+
+Specify an explicit `--gas` when broadcasting through the public RPC (which
+refuses `Simulate`); against your own local node, `--gas auto --gas-adjustment 1.5`
+also works.
 
 **Each transaction requires `--gas-prices`** at or above the minimum of the
 node. Without it, the node rejects the transaction with `insufficient fee`

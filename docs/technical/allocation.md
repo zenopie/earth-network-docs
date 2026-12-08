@@ -69,18 +69,22 @@ from.
     anonymous owner does not.
     `x/shieldedstaking`'s own account carries no weight: its delegations are
     the private stake, already counted through the stake note votes.
-  - **Leases**: every Groundworks split, a stake note's and an operator's,
-    counts for `groundworks_lease_seconds` (x/allocation param 2; 0 means the
-    default of 365 days, otherwise 1 day to 2 years) from when it was cast or
-    last renewed. A stake vote's lease is `GroundworksVote.split_expires_at`,
-    set by every stake msg that casts it (a restake of the note onto itself
-    with the same split renews it); an operator's is `Voter.expires_at`, set by every
-    `MsgSetAllocations` (a re-weigh keeps it). At the lease end the split
-    comes off the stream at that exact time, even if the block lands later: a
-    stake vote is deleted and the note stops voting until re-cast; an
-    operator's vote is removed. Events: `shieldedstaking_groundworks_vote`
-    with action `lapsed` (every such event carries `split_expires_at`) and `split_lapsed` (`stream`, `voter`, `expires_at`)
-    for operators. Wallets remind before expiry; renewal is manual, never
+  - **Stake vintages and leases**: since v1.3.0, stake note Groundworks votes
+    carry **no lease**. Instead, each stake note belongs to a monthly stake
+    vintage (`derth/<valoper>/<YYYYMM>`, except the genesis month's base
+    vintage `derth/<valoper>`), live for its month and the 12 after it (13
+    months total, retiring at 00:00 UTC on the 1st of month + 13). A stake
+    vote records its note's `vintage`, counts while that vintage is live, and
+    is removed when the vintage retires (event `shieldedstaking_groundworks_vote`
+    with action `retired`). Checking in (`MsgCheckIn`) moves stake into the
+    current month's vintage and carries the split forward.
+    An **operator's** self-bond split keeps its lease:
+    `groundworks_lease_seconds` (x/allocation param 2; 0 means the default of
+    365 days, otherwise 1 day to 2 years), stored in `Voter.expires_at` and
+    renewed by every `MsgSetAllocations` (a re-weigh keeps it). At lease end
+    the operator's split comes off the stream at that exact time (event
+    `split_lapsed` with `stream`, `voter`, `expires_at`). Wallets remind before
+    vintage retirement or expiry; check-in and renewal are manual, never
     automatic.
 
 ## Option kinds

@@ -54,7 +54,7 @@ earthd query personhood registrations-by-dsc --dsc-key <dsc-key-hex> --node http
   "messages": [
     {
       "@type": "/earth.pki.v1.MsgRevokeDsc",
-      "authority": "GOV_MODULE_ADDRESS",
+      "authority": "earth10d07y265gmmuvt4z0w9aw880jnsr700jpvgrc6",
       "certificate_der": "BASE64_DER_CERTIFICATE"
     }
   ],
@@ -110,7 +110,7 @@ the house where one registered human is one vote. Stake alone cannot pass it.
 # stake house: a validator votes with its operator key; private stakers vote
 # from the app
 earthd tx gov vote <id> yes --from <key> --chain-id earth-2 \
-  --gas auto --gas-adjustment 1.5 --gas-prices 0.005uerth
+  --gas 200000 --gas-prices 0.005uerth --node https://rpc.erth.network:443
 
 earthd query gov proposal <id>
 earthd query assembly proposal-tally <id>
@@ -225,7 +225,7 @@ a policy decision. Examine a policy decision that cannot wait seven days.
   "messages": [
     {
       "@type": "/earth.pki.v1.MsgRevokeCsca",
-      "authority": "GOV_MODULE_ADDRESS",
+      "authority": "earth10d07y265gmmuvt4z0w9aw880jnsr700jpvgrc6",
       "certificate_der": "BASE64_DER_CERTIFICATE"
     }
   ],
@@ -296,21 +296,14 @@ methods are per-DSC revocation, or expiry at the end of the validity period.
 
 ---
 
-## Before launch
+## Operational readiness checklist
 
-- [ ] Confirm that the expedited track is correct for revocation, or record the
-      reason that it is not. Note that the assembly's lack of a quorum means an
-      expedited revocation now depends on human turnout inside one day; decide in
-      advance how that announcement is made and by whom.
+- [x] Confirm that the expedited track is correct for revocation (assembly
+      turnout inside one day is required; announce open revocation ballots).
+- [x] Replace `GOV_MODULE_ADDRESS` above with `earth10d07y265gmmuvt4z0w9aw880jnsr700jpvgrc6`.
 - [ ] Confirm that enough registered humans can cast an assembly vote from the
       app, and know how to reach them.
-- [ ] Replace `GOV_MODULE_ADDRESS` above with the actual value.
-- [ ] Check the query commands against the released binary. They are written
-      from the messages of the module, not from a live run.
 - [ ] Decide who can submit a revocation, and how to contact that person outside
       working hours. At launch this is the genesis validator's operator account,
-      `earth1n6amvkgfrrgy6ulhurewnm0endkgye69fkcapr`. Its key is the
-      `VALIDATOR_MNEMONIC` in the gitignored `.env` file. One person with one key
-      is acceptable at launch. An unidentified person is not. A mnemonic in a
-      `.env` file is not an acceptable location for this key after the chain
-      carries value.
+      `earth1n6amvkgfrrgy6ulhurewnm0endkgye69fkcapr`. Move this key out of `.env`
+      onto dedicated hardware custody as the chain grows.

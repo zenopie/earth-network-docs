@@ -67,8 +67,11 @@ on the chain for anyone to read. Who cast each split is not:
   can produce, so the owner is anonymous. Its weight is the ERTH the derth is
   worth. Every stake transaction you make carries the vote forward to your new
   note. The chain adds up the votes at each validator into one voter. Private
-  stake that has not voted does not count in Groundworks. A vote keeps its
-  weight while its validator is jailed or unbonded, until its year runs out.
+  stake that has not voted does not count in Groundworks. A stake vote keeps
+  counting while its validator is jailed or unbonded, until its monthly stake
+  vintage retires (00:00 UTC on the 1st of month + 13). Checking in
+  (`MsgCheckIn`) rolls the stake and its split into the current month's
+  vintage.
 - A validator's **operator** votes in Groundworks in the open, from its
   operator account, weighted by its public self-bond. That weight counts only
   while the validator is Bonded, in the active set: out of it, the operator's
@@ -76,14 +79,12 @@ on the chain for anyone to read. Who cast each split is not:
   split's year runs out meanwhile it is removed, and the operator casts it
   again once the validator is back.
 
-Every Groundworks split, a stake note's or an operator's, lasts one year from
-when it was cast or last renewed. Casting it again renews it for another
-year; so does any stake transaction that carries it. When the year runs out
-the split stops counting: a stake note's vote is removed until its owner votes
-again, and so is an operator's. Wallets remind you before a split expires;
-renewing is manual, never automatic, so no fee is spent without you. The
-length is a governance parameter (`groundworks_lease_seconds`, 365 days by
-default, settable from 1 day to 2 years).
+Each **operator** Groundworks split lasts one year from when it was cast or
+last renewed (`groundworks_lease_seconds`, 365 days by default, settable from
+1 day to 2 years). **Stake note** votes carry no lease since v1.3.0: they count
+for the 13-month life of their stake vintage and end when it retires. Wallets
+remind you before a vintage retires or a split expires; checking in and
+renewing are manual, never automatic, so no fee is spent without you.
 
 The difference is intentional. A stake vote's owner is anonymous and may not
 learn at once that the validator was jailed, so the weight does not vanish

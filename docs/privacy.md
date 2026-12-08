@@ -182,7 +182,7 @@ under two secrets:
 
 | Action | How often | Opens |
 | --- | --- | --- |
-| Claim 1 ANML | once a UTC day | the day after tomorrow (registering pays your first ANML at once) |
+| Claim 1 ANML | 1 ANML per UTC day; up to 7 missed days in one claim | the day after tomorrow (registering pays your first ANML at once) |
 | Vote in the assembly | once a ballot, replaceable | at once, on every open ballot; after a switch or re-entry, only on ballots that open more than a day after it |
 | Caretaker split | lasts a year, refresh it to keep it | at once for a new registration; after a switch or re-entry, once the old identity's split could have lapsed, unless you moved it |
 | Claim a handle | lasts a year, renew it to keep it | as for the Caretaker split |
@@ -223,10 +223,16 @@ You hold your share of its delegation as **stake notes**. They live in the
 module's own note tree, beside the shielded pool's, not in the pool: you
 delegate from the pool and are paid back into it.
 
-- **One note per validator.** Delegating to a validator gives you **derth**,
-  that validator's delegation token, as a private note. Staking more with the
-  same validator merges into the note you already have, in the same
-  transaction. A note's amount is never public.
+- **One note per validator and vintage.** Delegating to a validator gives you
+  **derth**, that validator's delegation token, as a private note tagged with
+  the current UTC month (**stake vintage**). Staking more with the same
+  validator in the same month merges into that note. Each vintage is live for
+  its month plus the 12 after it (13 months total) and **retires at 00:00 UTC
+  on the 1st of month + 13**: once retired, it stops earning rewards and stops
+  voting, and can only be withdrawn for its share of the value booked at
+  retirement. Check in (`MsgCheckIn`) before retirement to roll your derth into
+  the current month's vintage with no unbonding gap. A note's amount is never
+  public.
 - **Stake notes are owner-locked.** A stake proof can only create stake notes
   for the key that spent them, so derth cannot be sent or given to anyone
   else, and it is never a coin that could be traded. To hand stake to someone,
@@ -283,12 +289,12 @@ not locked: it keeps earning and you can move or unstake it as before.
 
 Every stake transaction publishes the tags of the notes it spends, and the
 chain cancels any vote stored under them. When you have chosen a split, each
-stake transaction also votes with the new note, so your vote follows your
-stake. Stake you move to another validator votes at once but counts only
-once the old validator can no longer be slashed for it (about 21 days);
-the chain adds it by itself, with no new vote. A vote lasts one year from when it was cast or last carried forward,
-like a Caretaker split; the app reminds you, and you renew it by voting
-again.
+stake transaction (including a check-in) also votes with the new note, so your
+vote follows your stake. Stake you move to another validator votes at once but
+counts only once the old validator can no longer be slashed for it (about 21
+days); the chain adds it by itself, with no new vote. A stake vote counts for
+the life of its note's monthly vintage (up to 13 months) and ends when that
+vintage retires; the app reminds you to check in before retirement.
 
 What this shows: per vote, the validator, the size (about the note's derth)
 and the split. Not who you are. A vote holding moved stake also names the move

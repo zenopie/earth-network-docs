@@ -9,9 +9,10 @@ A registration is one zero-knowledge proof, made on the phone from the
 passport's chip and checked by the chain. It proves the passport is genuine
 and that the registrant knows the secret of the identity it registers. It
 names no wallet.
-Every later personal action (ANML claims, assembly votes, Caretaker splits,
-handles) is a separate **membership** proof against the chain's identity
-tree. See [Privacy](../privacy.md).
+Every later personal action (assembly votes, Caretaker splits, handles) is a
+separate **membership** proof against the chain's identity tree, and ANML
+claims (1 to 7 days in one tx via `MsgClaimAnmlDays`, since v1.4.0) use the
+dedicated **claim** circuit. See [Privacy](../privacy.md).
 
 ## The stack
 
@@ -160,8 +161,9 @@ as a DSC. See the [trust store runbook](../operations/trust-store-runbook.md).
 ## Verifying keys
 
 Genesis carries one key per passport circuit
-(`networks/genesis/verifying-keys/`) and one per private circuit (action,
-membership, move, stake, vote: `networks/genesis/shielded-verifying-keys/`). A key
+(`networks/genesis/verifying-keys/`) and one per private circuit (`action`,
+`membership`, `move`, `stake`, `vote`, and—installed by the `v1.4.0` upgrade—`claim`:
+`networks/genesis/shielded-verifying-keys/`). A key
 change is a governance-approved upgrade whose handler swaps the keys at the
 upgrade height, together with an app release that proves against them. Ship
 the app before the height.

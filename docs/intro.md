@@ -84,4 +84,11 @@ registering, staking, providing liquidity, or earning votes in a fund. See
 - **[Using the app](./using-the-app.md)**: payments, handles, swaps, staking,
   and votes.
 - **[Governance](./governance.md)**: how rules change.
-- **[Running a node](./run-a-node/overview.md)**: joining the network.
+- **[Running a node](./run-a-node/overview.md)**: joining the network,
+  connecting your wallet to your own node, remote signers, and upgrades.
+- **[Operations](./operations/trust-store-runbook.md)**: runbooks for
+  maintaining the passport trust store.
+- **Technical notes**: [proof of personhood](./technical/proof-of-personhood.md),
+  [the two fund streams](./technical/allocation.md),
+  [the exchange (`x/dex`)](./technical/dex.md), and
+  [notes for contract authors](./technical/contracts.md).

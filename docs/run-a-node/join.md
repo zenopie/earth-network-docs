@@ -48,7 +48,7 @@ below halts the chain at its height, and the next binary continues from there.
 Download from the [latest release](https://github.com/zenopie/earth-network-chain/releases/latest):
 
 ```bash
-VERSION=v1.6.0          # see "Which binary" above (use v1.7.0 from height 211000, or v1.3.1 if replaying from height 1)
+VERSION=v1.7.0          # see "Which binary" above (or v1.3.1 if replaying from height 1)
 ARCH=amd64              # or arm64
 
 curl -LO https://github.com/zenopie/earth-network-chain/releases/download/$VERSION/earthd_${VERSION}_linux_${ARCH}.tar.gz

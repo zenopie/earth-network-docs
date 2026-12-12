@@ -3,9 +3,9 @@
 Documentation for the earth network, published at **https://docs.erth.network**.
 
     docs/                     user guides: what the chain is and how to use it
-    docs/run-a-node/          node operators: joining, the consensus key, upgrades
-    docs/operations/          runbooks for things that go wrong
-    docs/technical/           how the core pieces work: personhood, the fund streams
+    docs/run-a-node/          node operators: joining, wallet node, remote signer, upgrades
+    docs/operations/          runbooks for things that go wrong (trust-store-runbook.md)
+    docs/technical/           technical notes: proof-of-personhood, allocation, dex, contracts
 
 ## Local
 

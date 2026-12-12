@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2.5
+sidebar_position: 4
 ---
 
 # Privacy
@@ -466,10 +466,11 @@ full policy, and how each service meets it, is in the deploy repository's
     Cloudflare's always-on DDoS protection mitigates. Ordinary requests from
     Earth's apps are not in it, and neither is a request outside what they
     send: a filter on Earth's own server refuses those, and it logs nothing.
-    One case comes from ordinary use: Keplr's own send screen
-    opens the node's websocket, which Earth's rules block, so each send made
-    from Keplr's own screen leaves an event with your IP address and that path
-    (not the transaction).
+    One case comes from ordinary use: if you configure Keplr manually to point
+    at Earth's public RPC, Keplr's own send screen opens the node's websocket,
+    which Earth's rules block, so each send made from Keplr's own screen leaves
+    an event with your IP address and that path (not the transaction).
+    (`erth.network` itself is read-only and never connects Keplr.)
   - **Analytics**: aggregate traffic, and a sample of individual requests (IP
     address, path, country, user agent) whether or not a rule matched them.
 - **Hosting providers**, which could read a container's memory, disk and
@@ -477,10 +478,12 @@ full policy, and how each service meets it, is in the deploy repository's
   backend's disk and so readable by its provider, Earth's services write
   nothing identifying to disk or to their logs.
 
-**Keplr.** Because the node's websocket is closed, Keplr's own send screen
-does not show its "confirmed" notice (its send button may stay busy until you
-reopen Keplr). The transaction still goes through and lands. Check it in
-Earth's web app or a block explorer.
+**Keplr.** `erth.network` is a read-only explorer and never connects to Keplr.
+If you add the chain to Keplr yourself and send from Keplr's own send screen,
+Keplr does not show its "confirmed" notice because the node's websocket is
+closed (its send button may stay busy until you reopen Keplr). The transaction
+still goes through and lands; check it on `erth.network` or another block
+explorer.
 
 **That is a promise, not a proof.** The app cannot show you that a server
 keeps no logs. Whoever runs Earth's node and backend, Cloudflare, and the providers

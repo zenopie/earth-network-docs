@@ -53,5 +53,5 @@ These are the non-obvious coupling points between repositories:
    3. Bump `EARTHD_VERSION` in `earth-network-backend/Dockerfile` and deploy.
    4. Regenerate golden vectors and ship client updates in `earth-network-mobile` and `erth-network-app` if queries or math changed.
    5. Update `earth-network-docs`.
-6. **Tool versions**
-   Each repository pins its local runtime versions in `.tool-versions` (compatible with `asdf` and `mise`) matching CI.
+6. **Tool versions and day-to-day workflow**
+   Each repository pins its local runtime versions in `.tool-versions` (compatible with `asdf` and `mise`) matching CI. For local setup, test/lint commands per repository, and CI triggers, see the [Development guide](./development.md).

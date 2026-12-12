@@ -91,5 +91,6 @@ registering, staking, providing liquidity, or earning votes in a fund. See
 - **Technical notes**: [proof of personhood](./technical/proof-of-personhood.md),
   [the two fund streams](./technical/allocation.md),
   [the exchange (`x/dex`)](./technical/dex.md),
-  [notes for contract authors](./technical/contracts.md), and
-  [repositories and architecture](./technical/repositories.md).
+  [notes for contract authors](./technical/contracts.md),
+  [repositories and architecture](./technical/repositories.md), and
+  [development guide](./technical/development.md).

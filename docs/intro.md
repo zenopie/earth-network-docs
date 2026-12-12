@@ -90,5 +90,6 @@ registering, staking, providing liquidity, or earning votes in a fund. See
   maintaining the passport trust store.
 - **Technical notes**: [proof of personhood](./technical/proof-of-personhood.md),
   [the two fund streams](./technical/allocation.md),
-  [the exchange (`x/dex`)](./technical/dex.md), and
-  [notes for contract authors](./technical/contracts.md).
+  [the exchange (`x/dex`)](./technical/dex.md),
+  [notes for contract authors](./technical/contracts.md), and
+  [repositories and architecture](./technical/repositories.md).

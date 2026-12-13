@@ -84,10 +84,6 @@ spikes and tightens into sell-offs—with no peg, no oracle, and no vault. A uni
 anchored to a human-day of real output begins to look like a very different kind
 of stable money.
 
-Because every human wakes up with it, ANML acts as a self-funding engine of
-collective adoption—compounding outward to peacefully expropriate the
-gatekeepers in whatever industry extracts the fattest rent next.
-
 *Invest in ERTH. Wake up with ANML.*
 
 ---
@@ -157,5 +153,9 @@ A steady floor under every person (`ANML`), a direct voice over shared goods
 (`Caretaker`), private money nobody can inflate or freeze, and open global
 capital markets (`ERTH`, `Groundworks`) whose activity feeds back into the
 commons.
+
+Because every human wakes up with `ANML`, it acts as a self-funding engine of
+collective adoption—compounding outward to peacefully expropriate the
+gatekeepers in whatever industry extracts the fattest rent next.
 
 **A flat, permanent economic layer for Earth.**

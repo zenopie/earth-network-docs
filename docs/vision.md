@@ -5,186 +5,147 @@ title: The Vision
 
 # The Vision
 
-An economy is a bargain between **people** and **capital**. People give money
-its use: they work, trade, build communities, and decide what is worth
-valuing. Capital underwrites the economy's stability: it puts accumulated value
-at risk to secure the ledger, keep markets deep through shocks, and stand
-behind the currency so everyday money actually clears.
+An economy balances two forces: **people** and **capital**. People work, trade,
+and decide what has value. Capital underwrites stability: it puts value at risk
+to secure the ledger, keep markets liquid through shocks, and stand behind the
+currency so everyday payments clear.
 
-Each fails without the other. When capital writes the rules alone, stability
-curdles into extraction—and as software and machines take over more of
-production, output pools inside capital while ordinary people lose their
-economic footing. When popular claims run without capital behind them, nothing
-underwrites the market: liquidity dries up, long-term infrastructure goes
-unbuilt, and promises turn into unbacked scrip.
+Remove either side and the system fails. Capital without human consent drifts
+into extraction—and as automation replaces labor, output compounds inside
+capital while most people lose their economic footing. Human claims without
+capital behind them have nothing underwriting the market: liquidity thins out,
+infrastructure goes unfunded, and money loses its backing.
 
-Every modern economy tries to hold this bargain together through
-gatekeepers—central banks, ministries, regulators, and financial
-intermediaries. That works until ordinary human incentives go to work on the
-gates. Once a discretionary body decides who gets credit, who gets a contract,
-or when the money supply bends, cultivating influence at the gate starts paying
-better than building something useful. Worse, discretion quietly selects for
-dependence: someone who succeeds under plain rules owes the gatekeeper nothing,
-whereas someone admitted by exception stays tied to continued favor. Year by
-year, loyalty crowds out competence, public monopolies grow indifferent because
-citizens cannot move their share of the budget elsewhere, and savings erode
-whenever steering the currency becomes the easiest way out of a squeeze.
+Existing economies manage this balance through discretionary gatekeepers—central
+banks, ministries, and financial intermediaries. Discretion introduces a
+predictable drift. When an authority controls budgets, market access, or the
+money supply, lobbying the gatekeeper begins to pay more than building useful
+things. Discretion also selects for dependence: someone who succeeds under fixed
+rules owes the gatekeeper nothing, while someone admitted by exception remains
+tied to continued favor. Over time, loyalty displaces competence, monopoly
+public services lose accountability, and currency stretches to cover short-term
+obligations at the expense of savers.
 
-Asking entrenched gatekeepers to shrink their own power almost never works. The
-durable answer is to build an economy with **no gate to capture**, and let
-people step onto it freely.
+Gatekeepers rarely vote away their own discretion. The alternative is an
+economic system with **no discretionary gates**, where the balance between
+capital and people holds by rule.
 
 ---
 
-## The Bargain, Fixed in Code
+## Four Fixed Streams
 
-Earth Network hardcodes the balance between capital and people so neither half
-can ever swallow the other.
+Earth issues up to **4 ERTH per second, forever**, divided into four equal
+streams of **`1 ERTH/sec`**:
 
-The chain issues up to **4 ERTH a second, forever**, split into four equal
-streams of **`1 ERTH/sec`**. Two belong to capital and two belong to people; in
-each pair, one pays individuals directly by rule, and one funds a shared budget
-steered by continuous vote:
-
-| | Paid to individuals, by rule | Shared budget, steered every block |
+| | Individual *(paid by rule)* | Collective *(directed by continuous vote)* |
 | --- | --- | --- |
-| **Capital** | **Staking** — rewards bonded `ERTH` for putting value at risk to secure consensus | **Groundworks** — stake-weighted stream underwriting pool liquidity and core infrastructure |
-| **People** | **ANML buyback** — `1 ERTH/sec` stands on the market, buying and burning the daily human claim | **Caretaker** — one anonymous vote per person over an open market for public goods |
+| **Capital** | **Staking** — pays bonded `ERTH` for putting value at risk to secure consensus | **Groundworks** — stake-weighted budget for pool liquidity and core infrastructure |
+| **People** | **ANML buyback** — `1 ERTH/sec` buys and burns the daily human claim | **Caretaker** — one anonymous vote per person over an open market for public goods |
 
-That `1 : 1 : 1 : 1` split is a compile-time constant, not a governance
-setting. Any split left on a ballot becomes a fifth political contest—and
-whichever side holds more leverage in a given year wins it, which is how every
-balanced system begins to tip. On Earth, money cannot buy a human vote, a
-passport grants no stake weight, and no vote can move issuance from one pillar
-to another.
+Three constraints hold this balance level:
 
-Changing any rule of the protocol requires both halves to agree. Every upgrade
-or parameter proposal must pass **bonded stake** and the anonymous human
-**Assembly** (two-thirds of votes cast; a proposal nobody votes on fails). And
-the Assembly's power is deliberately asymmetric: outside of approving or
-refusing proposals, it can unilaterally remove an option from Groundworks, yet
-it cannot originate proposals or vote money to itself. A chamber that cannot
-pay itself holds nothing worth bribing or capturing—keeping its check on
-capital clean.
-
-Nobody started ahead of that bargain. Earth launched with no founder shares, no
-investor unlock, and no admin key. Genesis supply went entirely to market
-liquidity and the registration reward pool (plus `1,000 ERTH` for the first
-validator's operator account). Half of all genesis `ERTH` sits locked in
-protocol-owned liquidity that governance can never withdraw and that burns
-itself out on a straight five-year line—shrinking net supply while the real
-economy moves in.
+- **The split is a constant.** `1 : 1 : 1 : 1` is fixed in consensus code, not
+  a governance parameter. Any adjustable split becomes a political contest won
+  by whichever side holds more leverage that year. Money cannot buy a human
+  vote, a passport grants no stake weight, and neither side can defund the
+  other.
+- **Rule changes require both houses.** Every protocol change or upgrade must
+  pass **bonded stake** and the anonymous human **Assembly** (two-thirds of
+  votes cast; a proposal with zero human votes fails). Outside of approving or
+  refusing proposals, the Assembly holds one unilateral power: removing an
+  option from Groundworks. Because it cannot originate proposals or vote funds
+  to itself, there is no financial reward for capturing it.
+- **No insider allocation.** Earth launched with no founder shares, no investor
+  unlock, and no admin key. Genesis supply went entirely to market liquidity and
+  the registration reward pool (plus `1,000 ERTH` to the first validator). Half
+  of genesis sits in protocol-owned liquidity that governance cannot withdraw
+  and that burns linearly over five years—shrinking net supply during bootstrap.
 
 ---
 
-## How Capital Underwrites Everyday Money
+## Two Monies
 
-Forcing a single token to act as both long-term risk capital and everyday
-spending money breaks one role or the other. Risk capital wants to absorb
-volatility and compound with growth; everyday human income needs a dependable,
-liquid bid underneath it. Earth separates the two so capital actively
-underwrites human purchasing power.
+A single token cannot serve well as both risk capital and everyday income. Risk
+capital must absorb volatility; everyday money needs a liquid bid beneath it.
+Earth separates the two so capital underwrites human purchasing power.
 
-**ERTH** is the underwriting and settlement layer. It secures validators, sits
-on one side of every market pool, and captures the growth of commerce—not by
-piling fees into a political treasury, but by **burning** them. Half of every
-transaction fee, half of every swap fee, and every contract burn destroys
-`ERTH` permanently, tightening supply and lifting all four pillars in exact
-`25 / 25 / 25 / 25` proportion.
+**ERTH** is the capital and settlement asset. It secures validators, pairs every
+liquidity pool, and absorbs commercial growth through burns rather than a
+discretionary treasury. Half of every transaction fee, half of every swap fee,
+and every contract burn destroys `ERTH` permanently—tightening supply across all
+four pillars in equal `25 / 25 / 25 / 25` proportion.
 
-**ANML** is the daily human dividend. Every verified person can claim `1 ANML`
-a day, privately, while `1 ERTH` every second (`86,400 ERTH` a day) buys `ANML`
-from the open market and burns it.
-
-`ANML` exists only as private notes—never in transparent accounts, never on
-centralized exchange order books, and never lent out or rehypothecated by
-custodians. Claiming is a choice, never automatic, and unclaimed days are never
-minted: when `ANML` trades too low to be worth a tap, new supply slows on its
-own while `ERTH`'s daily buyback keeps clearing the float; when price spikes, a
-one-sided time-weighted gate holds the buyback back rather than chasing
-momentum. No fiat peg, external oracle, or fragile collateral vault tethers the
-network back to someone else's currency. Capital carries the long horizon so
-every person wakes up with a claim backed by real liquidity.
+**ANML** is the daily human dividend. Each verified person can claim `1 ANML`
+per day in private, while `1 ERTH/sec` (`86,400 ERTH/day`) buys `ANML` from the
+pool and burns it. `ANML` exists only as shielded notes, keeping it off
+centralized exchanges and out of custodial lending or rehypothecation. Claiming
+is manual, and unclaimed days are never minted: when `ANML` trades below the
+value of attention, new supply slows automatically while the buyback keeps
+retiring float; when price spikes, a one-sided TWAP gate pauses buybacks rather
+than chasing momentum. No peg, oracle, or collateral vault ties the system to
+an external fiat currency.
 
 *Invest in ERTH. Wake up with ANML.*
 
 ---
 
-## Two Eyes on the Commons
+## Two Public Budgets
 
-A single public treasury always has a blind spot. Popular voting sees clearly
-what touches daily life, but tends to starve invisible market plumbing. Capital
-sees where thin liquidity and infrastructure bottlenecks choke trade, but left
-unchecked will eventually route subsidies to itself.
+A single treasury always has a blind spot. Popular voting funds visible services
+but underfunds market plumbing; capital voting funds infrastructure but drifts
+toward self-dealing if unchecked. Earth runs both continuously, side by side.
 
-Earth runs two continuous markets side by side instead of one compromised
-treasury:
+**Caretaker** makes public goods a competitive market. Anyone can list a service
+and earn a per-block stream from anonymous human votes. Because issuance funds
+the budget, voting costs nothing out of pocket, removing the free-rider problem
+of voluntary donations. Providers hold no multi-year contracts: if performance
+drops, voters redirect funding the same day.
 
-**Caretaker** turns public goods into an open competition. Any developer,
-audit team, clinic, cooperative, or neighborhood builder can list a service and
-earn a live stream from anonymous human votes. Because issuance funds the
-stream, voting costs a person nothing out of pocket—solving the free-rider
-trap that starves voluntary public goods. No provider gets a multi-year
-monopoly: deliver value and the stream flows every block; go stale and voters
-move their support the same afternoon, with no procurement board to lobby.
-
-**Groundworks** puts an equal `1 ERTH/sec` behind the economic
-foundation—deepening exchange pools and funding core infrastructure as staked
-capital sees fit. Two hard locks keep it honest: stakers cannot add a new
-recipient without passing the human Assembly, and the Assembly alone can strip
-any Groundworks option off the slate if it stops serving the network.
+**Groundworks** directs an equal `1 ERTH/sec` by stake weight toward exchange
+liquidity and core infrastructure. Two rules prevent self-dealing: adding a
+recipient requires bicameral approval, and the human Assembly can remove any
+Groundworks recipient on its own.
 
 ---
 
 ## Private People, Public Power
 
-Privacy on Earth follows one plain rule: **what belongs to your life is
-private; what steers shared power is public.**
+What belongs to a person is private; what directs shared money is public.
 
-Your balances, `@handle` payments, swaps, liquidity, staked notes, daily
-claims, and votes stay sealed inside zero-knowledge proofs generated on your
-device. Validator stake, pool reserves, governance tallies, and every `ERTH`
-paid out of Caretaker or Groundworks sit in the open for anyone to inspect.
+Balances, `@handle` payments, swaps, liquidity, staked notes, claims, and votes
+are proved in zero knowledge on the user's device. Validator stake, pool
+reserves, governance tallies, and fund payouts remain public on-chain.
 
-Proving you are one unique person takes a phone and the NFC chip inside a
-standard passport. Your phone proves in zero knowledge that a recognized issuer
-signed an unexpired document, then discards the personal data—your name, date
-of birth, passport number, and photo never leave your hand, and registration
-attaches to no wallet address. Rather than building biometric surveillance
-hardware or centralized identity registries, Earth borrows cryptographic
-signatures billions of people already carry while denying issuing states any
-sight into, or control over, what anyone owns or does.
+Personhood is verified from the NFC chip in a standard passport. The phone
+proves locally that a recognized authority signed an unexpired document, then
+discards the personal data; name, birth date, and passport number never leave
+the device, and registration links to no wallet. Earth uses cryptographic
+signatures already in circulation without building biometric hardware or giving
+issuing states visibility into anyone's wallet.
 
 ---
 
-## One Flat Market
+## One Flat Exchange
 
-Every asset on Earth pairs directly against `ERTH` in a single open exchange.
-There are no tiered fee schedules, market-maker rebates, or private order
-routing. A local cooperative and a multinational firm clear through the exact
-same pools under one shared swap fee—starting at `0.30%` and dropping
-automatically toward `0.02%` as network volume scales, with half paid to the
-liquidity providers underwriting the pool and half burned.
+Every asset pairs against `ERTH` in one constant-product exchange (`x/dex`)
+under a single swap fee—starting at `0.30%` and compressing automatically
+toward `0.02%` as 14-day volume grows, half to liquidity providers and half
+burned. Small and large participants trade on identical terms.
 
-Alongside the private pool, transparent `ERTH` accounts, cross-chain transfers,
-and open smart contracts let real-world companies, cooperatives, and
-municipalities keep auditable books, receive Caretaker or Groundworks streams,
-and operate cleanly under local law—while individuals transact privately on the
-exact same settlement rail.
+Alongside the shielded pool, transparent `ERTH` accounts, IBC transfers, and
+CosmWasm contracts allow companies, cooperatives, and municipalities to hold
+auditable treasuries and operate under local law while individuals hold private,
+self-custodied money on the same ledger.
 
 ---
 
-## Why a Blockchain—and Where It Leads
+## Why a Blockchain
 
-A constitution only holds when nobody owns the machine running it. Consensus
-keeps the `1 : 1 : 1 : 1` bargain from being rewritten; zero-knowledge proofs
-let anyone verify total supply, pool solvency, human uniqueness, and vote
-tallies without trusting an operator or exposing a citizen.
+A constitution only holds if nobody owns the machine running it. Consensus
+makes the `1 : 1 : 1 : 1` rule unrewritable; zero-knowledge proofs let anyone
+verify supply, solvency, uniqueness, and vote tallies mathematically without
+collecting personal data.
 
-Earth asks for no permission from legacy institutions and no faith in future
-promises. The rules are live, genesis liquidity is burning its way out, and
-every person who registers brings both an equal voice and a daily claim
-underwritten by the network's capital. When an economy pays capital honestly
-for underwriting stability—and guarantees every human being privacy, a vote,
-and a floor—people do not need to storm the old gates. They simply outgrow
-them.
+Earth requires no permission from existing institutions. Its rules are fixed,
+its genesis liquidity is burning down on schedule, and every registrant adds an
+equal human vote alongside a daily claim underwritten by capital.
